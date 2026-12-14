@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إلى جنى 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg,#ffe0ec,#ffc1dc,#fff0f6);
+  color: #a83268;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(255,255,255,.78);
+  border: 1px solid white;
+  border-radius: 25px;
+  padding: 30px 22px;
+  box-shadow: 0 10px 40px #d66b9b33;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  color: #d63384;
+}
+
+.subtitle {
+  color: #b44b79;
+  line-height: 1.9;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #f2a5c6;
+  border-radius: 14px;
+  outline: none;
+  text-align: center;
+  font-size: 17px;
+  margin: 15px 0;
+  background: white;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 30px;
+  background: #e75491;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #e7549140;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+#error {
+  color: #d62855;
+  margin-top: 12px;
+}
+
+.envelope {
+  font-size: 105px;
+  cursor: pointer;
+  animation: float 2s infinite ease-in-out;
+  margin: 15px;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+#letter {
+  display: none;
+  text-align: right;
+  line-height: 2.1;
+  background: #fff7fb;
+  padding: 22px;
+  border-radius: 18px;
+  margin-top: 20px;
+  white-space: pre-line;
+  font-size: 16px;
+  animation: appear 1s ease;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+.counter {
+  margin-top: 25px;
+  padding: 18px 10px;
+  border-radius: 18px;
+  background: #ffe2ef;
+}
+
+.counter h2 {
+  font-size: 23px;
+  color: #d63384;
+}
+
+.time {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.time div {
+  background: white;
+  border-radius: 12px;
+  padding: 12px 3px;
+  font-size: 19px;
+  font-weight: bold;
+  color: #d63384;
+}
+
+.time small {
+  display: block;
+  font-size: 11px;
+  font-weight: normal;
+  margin-top: 6px;
+}
+
+.hidden {
+  display: none;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: rise linear forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.footer {
+  margin-top: 20px;
+  color: #c14c80;
+  font-size: 14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- الموسيقى -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- شاشة الباسورد -->
+<section class="screen" id="passwordScreen">
+  <div class="container">
+
+    <h1>رسالة مخصوص ليكي 💗</h1>
+
+    <p class="subtitle">
+      في حاجة صغيرة مستنياكي...
+      <br>
+      بس الأول لازم تدخلي كلمة السر 💌
+    </p>
+
+    <div class="envelope">💌</div>
+
+    <input
+      type="password"
+      id="password"
+      placeholder="اكتبي كلمة السر"
+    >
+
+    <button onclick="checkPassword()">
+      افتحي المفاجأة 💗
+    </button>
+
+    <p id="error"></p>
+
+  </div>
+</section>
+
+<!-- شاشة الظرف -->
+<section class="screen hidden" id="mainScreen">
+
+  <div class="container">
+
+    <h1>إلى جنى 💗</h1>
+
+    <p class="subtitle">
+      أحلى صدفة حصلتلنا
+    </p>
+
+    <div class="envelope" onclick="openLetter()">
+      💌
+    </div>
+
+    <p class="subtitle" id="hint">
+      اضغطي على الظرف عشان تفتحي رسالتك ❤️
+    </p>
+
+    <!-- الرسالة -->
+    <div id="letter">
+
+جنا في حاجة عايزك تفهميها كويس، أنا مش عايز أبعد عنك، ومش عايز خلاف أو زعل يخلينا نوصل لمرحلة إننا نبقى غرب عن بعض.💗
+
+أنا مش عايز الأيام تعدّي وكل واحد فينا يبقى بعيد عن التاني، ولا عايز نوصل لمرحلة إن الكلام بينا يبقى مجرد ذكريات.
+
+يمكن بنختلف، ويمكن ساعات مش بنعرف نفهم بعض، بس ده مش معناه إن وجودنا في حياة بعض يبقى سهل نتخلى عنه.
+
+أنا لسه عندي رغبة إننا نصلّح اللي حصل، ونتكلم ونفهم بعض، ونرجع نتعامل من غير الزعل اللي بينا.
+
+أنا مش عايز أبعد يا جنى.. أنا عايز أفضل قريب، بس المرة دي نتعلم إزاي نحافظ على بعض أكتر💗
+
+حقك عليا يا احلا حاجه في حياتي وأحلام صدفه حصلتلي أنا بحبك بجد ياجنا بحبك دي.كلمه قليله اوي علي ال بحسو جوايا من نحيتك 
+ربنا ميحرمنيش منك ياجنا ويخليكي ليا💗
+
+    </div>
+
+    <!-- العداد -->
+    <div class="counter">
+
+      <h2>أحلى صدفة حصلتلنا 💗</h2>
+
+      <p>من يوم 11 / 5 / 2026</p>
+
+      <div class="time">
+
+        <div>
+          <span id="days">0</span>
+          <small>يوم</small>
+        </div>
+
+        <div>
+          <span id="hours">0</span>
+          <small>ساعة</small>
+        </div>
+
+        <div>
+          <span id="minutes">0</span>
+          <small>دقيقة</small>
+        </div>
+
+        <div>
+          <span id="seconds">0</span>
+          <small>ثانية</small>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="footer">
+      من يوسف إلى جنى بكل الحب 💗
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+
+// الباسورد
+const correctPassword = "11/5/2026";
+
+// التحقق من الباسورد
+function checkPassword() {
+
+  const entered =
+    document.getElementById("password").value;
+
+  if (entered === correctPassword) {
+
+    document.getElementById("passwordScreen").classList.add("hidden");
+
+    document.getElementById("mainScreen").classList.remove("hidden");
+
+    // تشغيل الأغنية بعد التفاعل
+    const music = document.getElementById("music");
+
+    music.volume = 0.65;
+
+    music.play().catch(() => {});
+
+  } else {
+
+    document.getElementById("error").innerText =
+      "الباسورد مش صحيح، حاولي تاني 💗";
+
+  }
+
+}
+
+// فتح الرسالة
+function openLetter() {
+
+  const letter = document.getElementById("letter");
+
+  letter.style.display = "block";
+
+  document.getElementById("hint").style.display = "none";
+
+  document.querySelector(".envelope").style.animation = "none";
+
+  letter.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+}
+
+// العداد
+function updateCounter() {
+
+  const startDate = new Date(2026, 4, 11, 0, 0, 0);
+
+  const now = new Date();
+
+  let difference = now - startDate;
+
+  if (difference < 0) difference = 0;
+
+  const days = Math.floor(difference / 86400000);
+
+  const hours = Math.floor((difference % 86400000) / 3600000);
+
+  const minutes = Math.floor((difference % 3600000) / 60000);
+
+  const seconds = Math.floor((difference % 60000) / 1000);
+
+  document.getElementById("days").innerText = days;
+
+  document.getElementById("hours").innerText = hours;
+
+  document.getElementById("minutes").innerText = minutes;
+
+  document.getElementById("seconds").innerText = seconds;
+
+}
+
+updateCounter();
+
+setInterval(updateCounter,1000);
+
+// القلوب المتحركة
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "heart";
+
+  heart.innerHTML = ["💗","💕","💖","💘"][
+    Math.floor(Math.random()*4)
+  ];
+
+  heart.style.left = Math.random()*100 + "vw";
+
+  heart.style.animationDuration =
+    (4 + Math.random()*4) + "s";
+
+  heart.style.fontSize =
+    (15 + Math.random()*20) + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(),8000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+        </html>
+        
